@@ -1,0 +1,16 @@
+{
+  "name": "5hell-gh-documentation-extractor",
+  "version": "0.1.0",
+  "description": "A tool to automatically extract all documentation from 5hell so that it can be accessed without needing to run 5hell.",
+  "author": "Arcane",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

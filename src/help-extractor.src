@@ -1,0 +1,140 @@
+original_print_func = @print
+original_user_input_func = @user_input
+
+print = function(value = "", replace_text = 0)
+end function
+
+user_input = function(message = "", is_password = 0, any_key = 0, add_to_history = 0)
+  if message.is_match("Exit .*5hell.*", "m") == true then return "y"
+  return "quit"
+end function
+
+// Section for functions introduced in new versions of Grey Hack that are not present in greybel's mock environment yet.
+get_abs_path = function(path, base_path = "")
+  return path
+end function
+
+cd = function(path = "")
+end function
+// End of section
+
+help_extractor_main = function()
+  print = @original_print_func
+  user_input = @original_user_input_func
+
+  // Note: `command` is a map defined in 5hell's source code that maps the names of all of 5hell's commands to their corresponding functions.
+  commands = command
+  print("# List of commands")
+  commands.indexes.sort
+  for command_name in commands.indexes
+    print("- " + command_name)
+  end for
+
+  print(
+    char(10) + "# Commands"
+  )
+  for command_name in commands.indexes
+    // Note: Calling the function for this command results in weird behavior where the program infinitely re-executes itself starting from the `user_input = @original_user_input_func` line, additionally, the `shell` command does not come with its own help message, hence why we skip this command.
+    if command_name == "shell" then continue
+    // No useful output is produced by running `help` like the way it is being done in this loop so we skip this command here.
+    if command_name == "help" then continue
+    print("## `" + command_name + "`")
+    command = commands[command_name]
+    command_help_msg = command("help").trim + char(10)
+    // Remove both opening and closing tags (i.e. `<color>`, `</color>`) from the command's raw help message.
+    command_help_msg = command_help_msg.replace("<[^>]*>", "")
+    print(command_help_msg)
+  end for
+
+  // Returns a string that has excess whitespace stripped from both the start and end of it and only a single newline character at the end of it. This function was implemented because some of 5hell's help messages have inconsistent formatting (i.e. some help messages have multiple newline characters at the end of them instead of just 1 newline character).
+  tidy_string = function(source_string)
+    tidied_string = source_string.trim + char(10)
+    return tidied_string
+  end function
+
+  //print("# Help")
+  //help_msg = ""
+  //print = function(value = "", replace_text = 0)
+    //help_msg += value + char(10)
+  //end function
+  // When called without arguments, this function returns a value of 0 and prints its output instead of returning it as a string.
+  //commands.help
+  //print = @original_print_func
+  // The following function call does not result in anything getting printed which might be caused by an unknown bug in greybel's mock environment.
+  //print(
+    //tidy_string(help_msg)
+  //)
+
+  //print("# Quick guide to getting started")
+  //getting_started_quick_guide_str = ""
+  //print = function(value = "", replace_text = 0)
+    //getting_started_quick_guide_str += value + char(10)
+  //end function
+  // When called without arguments, this function returns a value of 0 and prints its output instead of returning it as a string.
+  //commands.help("guide")
+  //print = @original_print_func
+  // The following function call does not result in anything getting printed which might be caused by an unknown bug in greybel's mock environment.
+  //print(
+    //tidy_string(getting_started_quick_guide_str)
+  //)
+
+  print("# Prompt conventions")
+  print(
+    tidy_string(
+      commands.help("prompt")
+    )
+  )
+
+  print("# Short list of the main tools")
+  print(
+    tidy_string(
+      commands.help("tools")
+    )
+  )
+
+  print("# Automating tasks")
+  print(
+    tidy_string(
+      commands.help("automation")
+    )
+  )
+
+  print("# Daemon control")
+  print(
+    tidy_string(
+      commands.help("daemon")
+    )
+  )
+
+  print("# Default aliases in `5hell.src`")
+  print(
+    tidy_string(
+      commands.help("alias")
+    )
+  )
+
+  print("# `buffer`, `clipboard`, and `custom_object`")
+  print(
+    tidy_string(
+      commands.help("buffer")
+    )
+  )
+
+  print("# `system.log`")
+  print(
+    tidy_string(
+      commands.help("logs")
+    )
+  )
+
+  print("# The @home system")
+  print(
+    tidy_string(
+      commands.help("home")
+    )
+  )
+end function
+
+import_code("../.cache/5hell-for-Grey-Hack-the-Game/5hell.src")
+
+help_extractor_main

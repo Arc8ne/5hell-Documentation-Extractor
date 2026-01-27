@@ -1,0 +1,7 @@
+// This script can be used to launch 5hell in greybel's mock environment without running into any errors.
+legacy_user_input_func = @user_input
+user_input = function(message = "", is_password = 0, any_key = 0, add_to_history = 0)
+  return legacy_user_input_func(message, is_password, any_key)
+end function
+
+import_code("../.cache/5hell-for-Grey-Hack-the-Game/5hell.src")
