@@ -11,47 +11,16 @@ const output_file_path = path.resolve(app_folder_path, "5hell-Documentation.md")
 
 console.log("Extracting documentation from 5hell...");
 
-// Create the cache folder.
-const cache_folder_path = path.resolve(app_folder_path, ".cache");
-fs.mkdirSync(
-  cache_folder_path,
-  {
-    recursive: true
-  }
-);
-
-// Ensure that a local copy of the 5hell repository is on the host system, if not, clone 5hell's GitHub repository.
-const gh_5hell_github_repo_url = "https://github.com/jhook777/5hell-for-Grey-Hack-the-Game.git";
-const gh_5hell_github_repo_name = "5hell-for-Grey-Hack-the-Game";
-const cached_5hell_folder_path = path.resolve(cache_folder_path, gh_5hell_github_repo_name);
-if (fs.existsSync(cached_5hell_folder_path) == false) {
-  try {
-    child_process.execSync(
-      `git clone ${gh_5hell_github_repo_url} ${cached_5hell_folder_path}`,
-      {
-        stdio: "ignore"
-      }
-    );
-  } catch (err) {
-    console.error("An error occurred while trying to clone the 5hell GitHub repository.", err);
-    process.exit(-1);
-  }
-}
-
 // Ensure that the local copy of the 5hell repository is up to date with upstream.
 try {
-  child_process.execSync(
-    "git pull",
-    {
-      cwd: path.resolve(cached_5hell_folder_path)
-    }
-  );
+  child_process.execSync("git submodule update --init --remote");
 } catch (err) {
   console.error("An error occurred while ensuring that the local copy of 5hell was up to date.", err);
   process.exit(-1);
 }
 
-const gh_5hell_src_file_path = path.resolve(cached_5hell_folder_path, "5hell.src");
+const gh_5hell_folder_path = path.resolve(app_folder_path, "5hell-for-Grey-Hack-the-Game");
+const gh_5hell_src_file_path = path.resolve(gh_5hell_folder_path, "5hell.src");
 const original_5hell_src_file_content = fs.readFileSync(gh_5hell_src_file_path, "utf8");
 const patched_5hell_src_code = original_5hell_src_file_content.replace("while true", "while false")
 console.log("Applying temporary patch to 5hell's source code. If you need to terminate the program for whatever reason, it is recommended that you do not do so until the patch has been successfully reversed.");
@@ -71,7 +40,18 @@ try {
   process.exit(-1);
 }
 
-fs.writeFileSync(gh_5hell_src_file_path, original_5hell_src_file_content);
+// We use Git to reverse the temporary change made to the affected file in the local copy of the 5hell repository as that method is more robust compared to writing the cached original content of the affected file back to it. In case the program unexpectedly crashes or is terminated before the temporary patch can be reversed, the 1st method ensures that the affected file is eventually restored back to its original state while the 2nd method does not do so.
+try {
+  child_process.execSync(
+    "git restore .",
+    {
+      cwd: gh_5hell_folder_path
+    }
+  );
+} catch (err) {
+  console.error("An error occurred while trying to reverse the temporary patch to 5hell's source code.", err);
+  process.exit(-1);
+}
 console.log("Reversed temporary patch to 5hell's source code successfully.");
 
 fs.writeFileSync(output_file_path, output);

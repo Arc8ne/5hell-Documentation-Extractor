@@ -135,6 +135,6 @@ help_extractor_main = function()
   )
 end function
 
-import_code("../.cache/5hell-for-Grey-Hack-the-Game/5hell.src")
+import_code("../5hell-for-Grey-Hack-the-Game/5hell.src")
 
 help_extractor_main
