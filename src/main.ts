@@ -2,12 +2,18 @@ import * as path from "path";
 import * as fs from "fs";
 import * as child_process from "child_process";
 import * as util from "util";
+import { program } from "commander";
 
 const app_folder_path = path.dirname(import.meta.dirname);
-
-// Section for configurable variables
-const output_file_path = path.resolve(app_folder_path, "5hell-Documentation.md");
-// End of section
+program.option(
+  "--output-file-path <file_path>",
+  "The path to output the generated documentation file to",
+  path.resolve(app_folder_path, "5hell-Documentation.md")
+).description("A tool to generate complete documentation for the 5hell tool for the game Grey Hack.").parse();
+// `path.resolve` is called here in case a relative path is specified so that it can be resolved to an absolute one.
+const output_file_path = path.resolve(
+  program.opts().outputFilePath
+);
 
 console.log("Extracting documentation from 5hell...");
 
