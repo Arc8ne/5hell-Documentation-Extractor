@@ -3,7 +3,8 @@ This tool can automatically generate complete documentation for the `5hell` tool
 The generated documentation contains all possible outputs from `5hell`'s `help` command, neatly formatted into a single Markdown file for easier accessibility, readability, and searchability.
 
 # Usage guide
-To generate the documentation, run the following command in the folder containing this file: `npm start`
+- Run `npm install`
+- Run `npm start` in the folder containing this file.
 
 A Markdown file named `5hell-Documentation.md` should then be outputted to the current working directory, the path to which this file is outputted to can be specified using the `--output-file-path` option.
 
