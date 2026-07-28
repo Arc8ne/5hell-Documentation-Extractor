@@ -6,6 +6,6 @@ The generated documentation contains all possible outputs from `5hell`'s `help` 
 - Run `npm install`
 - Run `npm start` in the folder containing this file.
 
-A Markdown file named `5hell-Documentation.md` should then be outputted to the current working directory, the path to which this file is outputted to can be specified using the `--output-file-path` option.
+A Markdown file named `5hell-Documentation.md` should then be outputted to the current working directory, the path (and name) of this file can be explicitly specified using the `--output-file-path` option.
 
 Use the `--help` flag to access further information about this tool.
